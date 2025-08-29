@@ -1,5 +1,14 @@
+# Use official OpenJDK image
 FROM openjdk:17-jdk-slim
+
+# Set working directory inside the container
 WORKDIR /app
-COPY target/loan-application-backend-0.0.1-SNAPSHOT.jar app.jar
+
+# Copy the JAR file into the container
+COPY target/*.jar app.jar
+
+# Expose the application port
 EXPOSE 8080
-ENTRYPOINT ["java", "-jar", "app.jar"]
+
+# Run the application
+ENTRYPOINT ["java","-jar","app.jar"]
